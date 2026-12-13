@@ -279,18 +279,21 @@
         <div>
           <h2 id="contact-title">Let’s make your <em>first video</em></h2>
           <p>Tell me about your business. Short answers are fine.</p>
+          <a class="button messenger" href="https://m.me/adamandrew.angar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.4c0 2.9 1.3 5.4 3.4 7.1V22l3.2-1.8c1 .3 2.2.5 3.4.5 5.6 0 10-4.1 10-9.3S17.6 2 12 2zm1 12.4-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7z"/></svg>Message me on Messenger</a>
           <dl class="direct">
             <div><dt>Email</dt><dd><a href="mailto:adamandrewangar1010@gmail.com">adamandrewangar1010@gmail.com</a><br><button class="link" type="button" data-copy-email>Copy address</button></dd></div>
             <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/adamandrew.angar" target="_blank" rel="noopener">Adam Andrew Angar</a></dd></div>
           </dl>
         </div>
-        <form>
+        <form method="post" data-formspree="xzegrvzd">
           <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Your email<input name="email" type="email" autocomplete="email" required></label>
           <label>What does your business offer?<textarea name="offer" required></textarea></label>
           <label>Who do you want to reach? (optional)<input name="reach"></label>
           <label>What should people do after watching? (optional)<input name="action"></label>
-          <button class="button" type="submit">Put this in an email</button>
-          <div class="status" role="status" hidden><p>Your email app should open with this filled in, ready to send. If nothing opened, copy the message and send it to the address on this page.</p><button class="link" type="button" data-copy-message>Copy message</button></div>
+          <input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="button" type="submit">Send message</button>
+          <div class="status" role="status"></div>
         </form>
       </div>
     </section>

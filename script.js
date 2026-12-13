@@ -274,30 +274,63 @@ if (!reduced) {
   }).observe(word.closest('.hook'));
 }
 
-/* Contact. For now this opens the visitor's own email app with the message filled in.
-   Once the site has a host, give the form an action URL from that host and delete this handler. */
+/* Contact form: sends through Formspree (the form ID is in data-formspree in index.html).
+   If sending fails, the visitor can email or copy the same message, so nothing they typed is lost. */
 const EMAIL = 'adamandrewangar1010@gmail.com';
 const form = document.querySelector('form');
 const status = form.querySelector('.status');
-let message = '';
+const send = form.querySelector('[type="submit"]');
+
 async function copy(text, button, done) {
   const label = button.textContent;
   try { await navigator.clipboard.writeText(text); button.textContent = done; } catch { button.textContent = 'Copying was blocked'; }
   setTimeout(() => { button.textContent = label; }, 2500);
 }
-form.addEventListener('submit', (event) => {
+
+function say(text, ...extras) {
+  const line = document.createElement('p');
+  line.textContent = text;
+  status.replaceChildren(line, ...extras);
+}
+
+function offerEmail(name, message, text) {
+  const mail = document.createElement('a');
+  mail.className = 'link';
+  mail.textContent = 'Send it by email';
+  mail.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Video content for ${name}`)}&body=${encodeURIComponent(message)}`;
+  const copyButton = document.createElement('button');
+  copyButton.type = 'button';
+  copyButton.className = 'link';
+  copyButton.textContent = 'Copy message';
+  copyButton.addEventListener('click', () => copy(message, copyButton, 'Message copied'));
+  say(text, mail, copyButton);
+}
+
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (send.disabled) return;
   const data = new FormData(form);
   const value = (key) => String(data.get(key) ?? '').trim();
-  message = `Hi Adam,\n\nWhat my business offers:\n${value('offer')}\n\nWho I want to reach:\n${value('reach') || '(not sure yet)'}\n\nWhat I want people to do after watching:\n${value('action') || '(not sure yet)'}\n\n${value('name')}`;
-  const link = document.createElement('a');
-  link.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Video content for ${value('name')}`)}&body=${encodeURIComponent(message)}`;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  status.hidden = false;
+  const name = value('name');
+  const message = `Hi Adam,\n\nWhat my business offers:\n${value('offer')}\n\nWho I want to reach:\n${value('reach') || '(not sure yet)'}\n\nWhat I want people to do after watching:\n${value('action') || '(not sure yet)'}\n\n${name}\n${value('email')}`;
+  data.set('subject', `New portfolio message from ${name}`);
+  send.disabled = true;
+  send.textContent = 'Sending…';
+  status.replaceChildren();
+  try {
+    const id = form.dataset.formspree;
+    if (!id) throw new Error('No form ID yet');
+    const response = await fetch(`https://formspree.io/f/${id}`, { method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
+    if (!response.ok) throw new Error(`Formspree answered ${response.status}`);
+    form.reset();
+    say('Thanks! Your message is on its way to me. I’ll reply to your email.');
+  } catch {
+    offerEmail(name, message, 'Your message couldn’t be sent from here, but nothing you typed is lost. You can still reach me this way:');
+  } finally {
+    send.disabled = false;
+    send.textContent = 'Send message';
+  }
 });
-form.querySelector('[data-copy-message]').addEventListener('click', (event) => copy(message, event.currentTarget, 'Message copied'));
 document.querySelector('[data-copy-email]').addEventListener('click', (event) => copy(EMAIL, event.currentTarget, 'Address copied'));
 
 /* Client carousels: the front card changes every two seconds while on screen.

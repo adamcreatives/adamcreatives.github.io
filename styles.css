@@ -242,7 +242,12 @@ input, textarea { display: block; width: 100%; margin-top: .5rem; padding: .85re
 textarea { min-height: 5.5rem; resize: vertical; }
 input:focus, textarea:focus { border-color: var(--lilac); outline: 2px solid var(--lilac); outline-offset: 0; }
 form .button { justify-self: start; }
+.status:empty { display: none; }
 .status p { color: #e6e0f7; }
+.status p + .link { margin-right: 1.25rem; }
+.trap { position: absolute; left: -999rem; width: 1px; }
+.messenger { margin-top: 1.75rem; }
+.messenger svg { width: 1.35rem; height: 1.35rem; }
 
 footer { background: var(--deep); padding: 1.75rem 0 2.5rem; color: var(--soft); font-size: .9375rem; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; border-top: 1.5px solid #2a1a52; padding-top: 1.75rem; }
